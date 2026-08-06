@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>个人网站 · 林一</title>
+  <!-- 干净柔和的风格，卡片式布局，响应式设计 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* 全局重置 & 字体 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f5f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e1e1e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+      border-radius: 3rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    /* 导航区 – 极简 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #3b3b3b 0%, #6b6b6b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 400;
+      font-size: 1rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2c2c;
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #000;
+      border-bottom-color: #888;
+    }
+
+    /* 主角 – 头像 + 介绍 */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .hero-avatar {
+      flex: 0 0 120px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #d9d2c5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: #3e3a34;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+      background-image: radial-gradient(circle at 30% 30%, #e8e2d6, #cfc7b8);
+      transition: transform 0.2s;
+    }
+
+    .hero-avatar:hover {
+      transform: scale(1.02);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+      color: #1a1a1a;
+    }
+
+    .hero-text .subhead {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #4d4a44;
+      margin-bottom: 0.8rem;
+      border-left: 4px solid #b8aea0;
+      padding-left: 1rem;
+    }
+
+    .hero-text p {
+      max-width: 500px;
+      color: #3d3a35;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      background: #1e1e1e;
+      color: white;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1e1e1e;
+      border: 1px solid #c5bdb1;
+    }
+
+    .btn-outline:hover {
+      background: #1e1e1e;
+      color: white;
+      border-color: #1e1e1e;
+    }
+
+    .btn:hover {
+      background: #3b3b3b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 作品卡片区 */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      color: #1f1e1b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #d0c8bb, transparent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem 1.8rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s;
+      border: 1px solid #f0ebe4;
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.08);
+      border-color: #d6cec0;
+      background: #fefdfc;
+    }
+
+    .card-emoji {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: #ebe6de;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      color: #3b3730;
+      margin-bottom: 0.8rem;
+      align-self: flex-start;
+    }
+
+    .card p {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: #45423c;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .card-link {
+      font-weight: 500;
+      text-decoration: none;
+      color: #1f1e1b;
+      border-bottom: 1px solid #d0c8bb;
+      align-self: flex-start;
+      transition: border 0.2s, color 0.2s;
+      margin-top: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      color: #000;
+      border-bottom-color: #000;
+    }
+
+    /* 关于 & 联系 – 双列 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      margin: 2.5rem 0 1.2rem;
+    }
+
+    .info-box {
+      background: #ffffffd6;
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      border: 1px solid #ede8e0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    }
+
+    .info-box h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-box p, .info-box li {
+      font-weight: 300;
+      color: #2f2d29;
+      line-height: 1.7;
+    }
+
+    .info-box ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.5rem;
+    }
+
+    .info-box ul li {
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box ul li::before {
+      content: "·";
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #b8aea0;
+      line-height: 1;
+      margin-right: 0.2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: #2d2a25;
+      font-weight: 400;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+      padding-bottom: 2px;
+      font-size: 0.95rem;
+    }
+
+    .social-links a:hover {
+      border-bottom-color: #8b8274;
+      color: #000;
+    }
+
+    /* 底部 */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ded9d0;
+      text-align: center;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #5e5a53;
+      letter-spacing: 0.01em;
+    }
+
+    footer span {
+      opacity: 0.6;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+
+      .page {
+        padding: 1.5rem 1rem;
+        border-radius: 2rem;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+
+      .hero-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 1.9rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-cta {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 导航 -->
+    <nav>
+      <div class="logo">✦ 林一</div>
+      <div class="nav-links">
+        <a href="#">作品</a>
+        <a href="#">关于</a>
+        <a href="#">联系</a>
+      </div>
+    </nav>
+
+    <!-- 主角区域 -->
+    <div class="hero">
+      <div class="hero-avatar" aria-label="头像 – 林一">林</div>
+      <div class="hero-text">
+        <h1>林一 · 独立创造者</h1>
+        <div class="subhead">设计 · 开发 · 写作</div>
+        <p>把想法变成有温度的产品。专注于细节、体验与长期价值。目前住在成都，远程工作。</p>
+        <div class="hero-cta">
+          <a href="#" class="btn">查看作品</a>
+          <a href="#" class="btn btn-outline">联系我</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 作品集卡片 -->
+    <div class="section-title">精选作品</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-emoji">📘</div>
+        <h3>灵感胶囊</h3>
+        <span class="tag">设计工具</span>
+        <p>每日创意收集与整理，支持标签、笔记和卡片视图。极简风格，专注写作。</p>
+        <a href="#" class="card-link">了解详情 →</a>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🌱</div>
+        <h3>植觉</h3>
+        <span class="tag">生活实验</span>
+        <p>植物养护追踪与社区分享。记录每一次发芽、开花与陪伴。慢生活倡导者。</p>
+        <a href="#" class="card-link">查看项目 →</a>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🎧</div>
+        <h3>声场日志</h3>
+        <span class="tag">播客 · 声音</span>
+        <p>城市声音采集与氛围音乐创作。每期一个地点，用耳朵探索日常。</p>
+        <a href="#" class="card-link">收听 →</a>
+      </div>
+      <div class="card">
+        <div class="card-emoji">⚡</div>
+        <h3>轻量笔记</h3>
+        <span class="tag">效率工具</span>
+        <p>极速 Markdown 编辑器，支持云端同步与离线使用。为写作者设计。</p>
+        <a href="#" class="card-link">试用 →</a>
+      </div>
+    </div>
+
+    <!-- 关于 & 联系 双栏 -->
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>👤 关于我</h2>
+        <p>你好，我是林一。生活在成都，喜欢设计、写作和代码。相信好的产品能让人与人、人与世界产生更好的连接。</p>
+        <p style="margin-top: 0.8rem;">目前自由职业，为创业团队提供产品设计与前端开发支持。业余时间写写博客、拍拍照片。</p>
+        <ul>
+          <li>📍 成都 · 中国</li>
+          <li>📬 作品集 & 写作</li>
+          <li>🧩 设计 / 开发 / 策略</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h2>📬 联系</h2>
+        <p>如果你有想法、合作或只是想打个招呼，欢迎通过以下方式找到我。</p>
+        <div class="social-links">
+          <a href="#">✉️ 邮件</a>
+          <a href="#">📸 小红书</a>
+          <a href="#">🐦 X</a>
+          <a href="#">💻 GitHub</a>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.95rem; border-left: 3px solid #d6cec0; padding-left: 1rem;">
+          也可直接发邮件至 <strong>linyi@example.com</strong> <br> 
+          <span style="font-weight: 300; opacity: 0.8;">通常 24 小时内回复</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+      <span>© 2026 林一 · 用 ❤️ 和 ☕ 构建</span>
+      <span style="margin: 0 0.5rem;">·</span>
+      <span> 基于 HTML & CSS 手写</span>
+    </footer>
+  </div>
+</body>
+</html>
